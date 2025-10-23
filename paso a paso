@@ -1,0 +1,29 @@
+- Descargar e instalar Node.js (versión LTS) desde: https://nodejs.org/es/download
+- Abrir PowerShell como administrador y ejecutar: Set-ExecutionPolicy RemoteSigned
+- Cuando pregunte, escribir S y presionar Enter.
+- Desde el mismo PowerShell, ejecutar la instalación de n8n: npm install -g n8n
+- (Opcional) Verificar la instalación: n8n --version
+- Crear un archivo llamado Iniciar_n8n.bat, con el siguiente contenido:
+
+@echo off
+REM === Configurar carpeta de datos persistente ===
+set N8N_USER_FOLDER=C:\n8n\data
+
+REM === Cambiar puerto si fuera necesario (opcional) ===
+REM set N8N_PORT=5680
+
+REM === Ir al directorio del usuario ===
+cd /d C:\Users\%Usuario%
+
+REM === Iniciar n8n ===
+n8n start
+
+pause
+
+
+- Donde dice %Usuario%, reemplazar con el usuario de Windows correspondiente
+- Guardar el archivo, por ejemplo, en C:\n8n\Iniciar_n8n.bat.
+- Crear un acceso directo en el escritorio apuntando a ese archivo.
+- En las propiedades del acceso directo → pestaña Compatibilidad → marcar “Ejecutar como administrador”.
+- Ejecutar el acceso directo.
+- Abrir un navegador y poner: http://localhost:5678
